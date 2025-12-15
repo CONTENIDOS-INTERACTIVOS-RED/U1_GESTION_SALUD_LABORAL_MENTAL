@@ -172,6 +172,12 @@
           .col-lg
             p.mb-0 El diseño de estrategias de promoción del bienestar no es un lujo, sino una inversión estratégica que repercute directamente en la salud, el compromiso y la productividad de los trabajadores. La integración de prácticas como el <em>mindfulness</em>, la conciliación vida–trabajo y las intervenciones grupales e individuales, genera transformaciones reales y sostenibles en la cultura organizacional. Estas acciones deben ser contextualizadas, participativas y sostenidas en el tiempo para consolidar entornos laborales sanos, resilientes e innovadores.o.
 
+
+    .bg-full-width.border-top.actividad.bg-color-actividad
+      .p-4.p-md-5
+        #Actividad                
+          <Actividad :cuestionario="cuestionario"/>
+
     .bg-full-width.border-top.color-primario
       .p-4.p-md-5
         h2(data-aos="fade-left") MATERIAL COMPLEMENTARIO
@@ -201,8 +207,183 @@
 </template>
 
 <script>
+import Actividad from '@/components/actividad/Actividad.vue'
 export default {
-  name: 'Tema2',
+  name: 'Tema4',
+  components: {
+    Actividad,
+  },
+  data() {
+    return {
+      cuestionario: {
+        tema: 'Herramientas colaborativas para la construcción de paz',
+        titulo: 'Ponte a prueba',
+        introduccion:
+          'Demuestra lo que aprendiste en esta unidad y pon a prueba tus conocimientos.',
+        barajarPreguntas: true,
+        preguntas: [
+          {
+            id: 1,
+            texto:
+              'Según la resolución 2764 de 2022, ¿qué institución validó la batería de instrumentos psicosociales?',
+            imagen: '',
+            barajarRespuestas: true,
+            opciones: [
+              {
+                id: 'a',
+                texto: 'Universidad Nacional de Colombia',
+                esCorrecta: false,
+              },
+              {
+                id: 'b',
+                texto: 'Pontificia Universidad Javeriana',
+                esCorrecta: true,
+              },
+              {
+                id: 'c',
+                texto: 'Universidad de los Andes',
+                esCorrecta: false,
+              },
+              {
+                id: 'd',
+                texto: 'Universidad del Rosario',
+                esCorrecta: false,
+              },
+            ],
+            mensaje_correcto: '¡Muy bien! Ha acertado la respuesta.',
+            mensaje_incorrecto: 'Lo sentimos, su respuesta no es la correcta.',
+          },
+          {
+            id: 2,
+            texto:
+              '¿Cuál de estas dimensiones NO pertenece a la batería de riesgos psicosociales en Colombia?',
+            imagen: '',
+            barajarRespuestas: true,
+            opciones: [
+              {
+                id: 'a',
+                texto: 'Demandas Psicológicas',
+                esCorrecta: false,
+              },
+              {
+                id: 'b',
+                texto: 'Control del Trabajo',
+                esCorrecta: false,
+              },
+              {
+                id: 'c',
+                texto: 'Ergonomía Física',
+                esCorrecta: true,
+              },
+              {
+                id: 'd',
+                texto: 'Violencia y Acoso Laboral',
+                esCorrecta: false,
+              },
+            ],
+            mensaje_correcto: '¡Muy bien! Ha acertado la respuesta.',
+            mensaje_incorrecto: 'Lo sentimos, su respuesta no es la correcta.',
+          },
+          {
+            id: 3,
+            texto:
+              '¿Qué ley obliga a las ARL a promover la salud mental en el trabajo en Colombia?',
+            imagen: '',
+            barajarRespuestas: true,
+            opciones: [
+              {
+                id: 'a',
+                texto: 'Ley 1616 de 2013',
+                esCorrecta: true,
+              },
+              {
+                id: 'b',
+                texto: 'Ley 2191 de 2022',
+                esCorrecta: false,
+              },
+              {
+                id: 'c',
+                texto: 'Ley 1010 de 2006',
+                esCorrecta: false,
+              },
+              {
+                id: 'd',
+                texto: 'Ley 100 de 1993',
+                esCorrecta: false,
+              },
+            ],
+            mensaje_correcto: '¡Muy bien! Ha acertado la respuesta.',
+            mensaje_incorrecto: 'Lo sentimos, su respuesta no es la correcta.',
+          },
+          {
+            id: 4,
+            texto: '¿Cuál es la definición de carga mental según el documento?',
+            imagen: '',
+            barajarRespuestas: true,
+            opciones: [
+              {
+                id: 'a',
+                texto: 'Esfuerzo físico por tareas repetitivas',
+                esCorrecta: false,
+              },
+              {
+                id: 'b',
+                texto: 'Esfuerzo intelectual requerido para realizar funciones',
+                esCorrecta: true,
+              },
+              {
+                id: 'c',
+                texto: 'Tiempo dedicado a pausas activas',
+                esCorrecta: false,
+              },
+              {
+                id: 'd',
+                texto: 'Nivel de ruido en el entorno laboral',
+                esCorrecta: false,
+              },
+            ],
+            mensaje_correcto: '¡Muy bien! Ha acertado la respuesta.',
+            mensaje_incorrecto: 'Lo sentimos, su respuesta no es la correcta.',
+          },
+          {
+            id: 5,
+            texto:
+              '¿Qué estrategia se sugiere para mejorar la resiliencia organizacional?',
+            imagen: '',
+            barajarRespuestas: true,
+            opciones: [
+              {
+                id: 'a',
+                texto: 'Aumentar la carga de trabajo',
+                esCorrecta: false,
+              },
+              {
+                id: 'b',
+                texto: 'Desarrollar liderazgo empático y redes de apoyo',
+                esCorrecta: true,
+              },
+              {
+                id: 'c',
+                texto: 'Desarrollar liderazgo empático y redes de apoyo',
+                esCorrecta: false,
+              },
+              {
+                id: 'd',
+                texto: 'Eliminación de formación continua',
+                esCorrecta: false,
+              },
+            ],
+            mensaje_correcto: '¡Muy bien! Ha acertado la respuesta.',
+            mensaje_incorrecto: 'Lo sentimos, su respuesta no es la correcta.',
+          },
+        ],
+        mensaje_final_aprobado:
+          '¡Felicidades! Has superado la prueba con éxito.',
+        mensaje_final_reprobado:
+          'Te recomendamos repasar nuevamente la unidad para reforzar los conceptos clave antes de volver a intentarlo.',
+      },
+    }
+  },
   mounted() {
     this.$nextTick(() => {
       this.$aosRefresh()
@@ -211,4 +392,7 @@ export default {
 }
 </script>
 
-<style lang="sass"></style>
+<style lang="sass">
+.bg-color-actividad
+  background-color: #EBF1F5
+</style>
